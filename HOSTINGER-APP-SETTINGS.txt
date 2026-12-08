@@ -1,0 +1,27 @@
+NETWORK B2B V3.1 — Hostinger hPanel values
+
+Create Site -> Web App (Node.js) -> Upload your files
+
+Framework preset: Other
+Runtime: Node.js
+Node version: 22.x
+Package manager: npm
+Root directory: project root
+Build command: npm run build
+Output directory: dist
+Entry file: api-server/index.mjs
+
+Environment variables:
+NODE_ENV=production
+NETWORK_API_HOST=0.0.0.0
+NETWORK_ALLOWED_ORIGINS=https://YOUR-CHOSEN-DOMAIN
+
+Leave VITE_NETWORK_API_URL empty/unset so browser requests use the app's same HTTPS origin.
+Do not set PORT: Hostinger supplies it.
+Do not set NETWORK_DB_PATH inside the build directory.
+
+After deploy, verify:
+https://YOUR-CHOSEN-DOMAIN/health/ready
+Expected: status=ready, database=sqlite-persistent, version=3.1.0.
+Then create two accounts from separate browser sessions and test search + connection requests.
+Finally, restart and redeploy once and confirm accounts still exist before inviting real users.
